@@ -1,0 +1,78 @@
+Paper, CSV and Lean row lists agree. All 31 Lean source hashes match the logged replay.
+[1, 1, 0, 0, 0, 0] {}
+[2, 36, 0, 0, 0, 0] {}
+[3, 441, 0, 0, 0, 0] {}
+[4, 3600, 4, 4, 4, 0] {None: 4}
+[5, 24025, 0, 0, 0, 0] {}
+[6, 142884, 16, 16, 16, 0] {None: 16}
+[7, 790321, 24, 24, 24, 0] {None: 24}
+[8, 4161600, 164, 164, 164, 0] {None: 164}
+[9, 21150801, 48, 48, 48, 0] {None: 48}
+[10, 104652900, 40, 40, 40, 0] {None: 40}
+[11, 507015289, 80, 80, 80, 0] {None: 80}
+[12, 2414739600, 2352, 2340, 2340, 12] {None: 2340, 5: 12}
+Checks passed
+Record-by-record agreement for 2728 depth-four survivors
+W3 counts verified through 12
+Reproduced five positive and two negative R-charge controls.
+Lee Table 3.2 parity support maxima are 3, 2, 2 in the up, down and charged-lepton sectors.
+Model I.1.4.a reduction and exact Weinberg count conditions verified through n = 500.
+Of the twelve delayed records, four first allow beta and eight allow Lambda and W4.
+All five output files reproduced byte for byte.
+n pass4 protected protected_W3_reachable protected_W3_direct delayed max_delay_if_any
+1 0 0 0 0 0 -
+2 0 0 0 0 0 -
+3 0 0 0 0 0 -
+4 4 4 2 2 0 -
+5 0 0 0 0 0 -
+6 16 16 4 4 0 -
+7 24 24 0 0 0 -
+8 164 164 70 30 0 -
+9 48 48 0 0 0 -
+10 40 40 0 0 0 -
+11 80 80 0 0 0 -
+12 2352 2340 1002 682 12 5
+13 180 120 0 0 60 5
+14 1050 912 12 12 138 6
+15 200 120 0 0 80 5
+16 15724 15172 7118 3446 552 7
+17 1440 224 0 0 1216 7
+18 10432 8704 1744 1264 1728 8
+19 3276 288 0 0 2988 8
+20 100700 97540 48010 35650 3160 8
+21 15564 10728 0 0 4836 9
+All 12 exceptional tuples match the Lean list.
+n d u f t top bottom first_failure operators W3_charge W3_first_depth
+12 1 6 9 4 2 2 5 Lambda W4 6 3
+12 1 7 2 9 11 0 5 beta 2 10
+12 1 8 5 4 0 10 5 Lambda W4 6 3
+12 5 4 1 8 0 2 5 Lambda W4 6 3
+12 5 6 9 8 10 10 5 Lambda W4 6 3
+12 5 11 10 9 7 0 5 beta 10 10
+12 7 1 2 3 5 0 5 beta 2 10
+12 7 6 3 4 2 2 5 Lambda W4 6 3
+12 7 8 11 4 0 10 5 Lambda W4 6 3
+12 11 4 7 8 0 2 5 Lambda W4 6 3
+12 11 5 10 3 1 0 5 beta 10 10
+12 11 6 3 8 10 10 5 Lambda W4 6 3
+W3 first depth among the exceptions {3: 8, 10: 4}
+W3 first depth among protected size-12 records {None: 1338, 1: 284, 0: 682, 2: 36}
+survivors.csv agrees on 2728 records.
+direct.csv agrees on 2728 records.
+All checks passed.
+Direct bottom witnesses checked: 99991
+Direct top alternatives checked: 79992
+n 10 maximal finite first hit 3
+n 11 maximal finite first hit 4
+n 12 maximal finite first hit 5
+n 13 maximal finite first hit 5
+n 14 maximal finite first hit 6
+n 15 maximal finite first hit 5
+n 16 maximal finite first hit 7
+n 17 maximal finite first hit 7
+n 18 maximal finite first hit 8
+n 19 maximal finite first hit 8
+n 20 maximal finite first hit 8
+n 21 maximal finite first hit 9
+Finite checks passed.
+Mathematical checks passed.

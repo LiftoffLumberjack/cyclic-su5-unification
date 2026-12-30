@@ -1,0 +1,248 @@
+Physlib b0285e50a1a074bc7e65040a1772118d915379a3
+Verified upstream source and configuration files 17
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Checking ChargeIndex.lean a1c29c20b1f5665f0d915fa676fbceb8bcb3654a689029ed6e9b3bd8145a7961
+Checking Orders.lean d86ad88801aa3f972a54b326286bf0278e0fdbf449356e7da2b429f905a0c333
+Checking Reduction.lean 93d5de1ac815c36d6739b497248763111fcf4baf91246c10c0ccbaa75c6e3a8c
+Checking Criterion.lean 61a5232adb19da0e927c3019dbcae1e1a66abb5ad16ac9f94f63d87cd5f32e76
+Checking Partition.lean f6199a2aebf7d11a07c93f5fb3c93b595335f413f251e4ea8df82fc307133fff
+Checking PairCounts.lean 01aba653876bb196a7f2179c062b6c61ee5f20144686d8946d05a866dd0a8c0c
+Checking Lifts.lean 735e367edd03ebf0690064f8a39ffbff39a105da3b34540924a4b7bb15a59b48
+Checking Totals.lean edd1a27d665f91179dde057c72aa4ab8431f1716f746b63cb6a0a0505874c0bf
+Checking Delay.lean 07893c8114813a50f72f891304cb5adae40e483ad6bee0560369635b97e8b7f8
+Checking Existence.lean 2ba748be48ff19392680f2aa626b4865ca2a9a8b6035423e9fff67d583568d1d
+Checking Flux.lean a30e7621473f1b60fbdd71ea59e63346cc870161386789cfeb5d5e5f8b995e4e
+Checking WDirect.lean cd905ca61b427965577c950482cec451f1936000b2bce16c49c5e9a2ea77b349
+Checking DirectTotal.lean daf2de148beeec22a2edbbb5ddb082a92141eb86c7c3d8d447f1d849784b7dd6
+Checking Strict.lean 3d2b020e03b5bfd6fdafe3bcf45c9e2fc0d05891ee3aebc2356a8efc82a26caa
+Checking RSelection.lean 2805368c19ba948e36466ed150e3ab767347090db8c31db6de341a9a0dc6b00d
+Checking Benchmarks.lean 6990ab3a14b2971482600d07c312e7493c4aac585acf7096f16d3ecc588a468a
+Checking Breaking.lean 64c8929039847dea1988ce363fd9511ed34fc43631ad8cd6c90491f57103a93d
+Checking YukawaParity.lean ec0e73c1025b861a3a7b769e6f8b27d68a2a3663582b0a382f221e1ed65664c1
+Checking Bound.lean d27ea2db83ed7a6fb3755c768c483badc147535f702605ba0f1a93ac387bffff
+Checking Twelve.lean f12312e25536fa47fb97bd6eea624ddad47b386c203dcd40f2ed21dfa043ba83
+Checking Small.lean c1b046b19e272e59934f7da8ab1fb4ab602c699171a5f39c7aa6a54d0d2aa393
+Checking Exceptions.lean a94c33a6f29381ec763688eff4a12b4e3e2d9135cd4d33a65841ca7db8d90ea8
+Checking Growth.lean e84181c4e953d6e6fbb40d86f4afd523fec272c5d7adcbec62ce96afe16ab5cc
+Checking Holes.lean 7470dfc7af439d572783e7e9381665e799037a3b2cb140bf861872c0c4a15058
+Checking Shape.lean 70adf1d60215db8b9daf0bca27d54e51c03133d43b7a5f47b2d7c2f3d4cb8f65
+Checking Interval.lean a73a35baebbd4b95dcb17cde9c4196f21d680075bcffc9df9da79d1dd63cfec1
+Checking Upper.lean bcd5062f6266c5a03a8c840ec533dcf26d1d6498af4211a3cbd81641b6a688fe
+Checking Lower.lean 9b57579643b348e22b1a58d60ff074ba024d244605262ea80793a7fc7d2e87c7
+Checking Sharp.lean 7b6222fc1b792c82401d870df9e791064c2737d8563e8b450f0c314c30f716ff
+Checking SharpTop.lean 7347230f5a9027aa45d048e50f725d54a23bdfc614fb277c717b8e3765231a37
+Checking Audit.lean c97760827cd0a1b80ac4f5d9e0a736e4d4d7508001cfaba40817e7c600741b51
+'SuperSymmetry.SU5.ChargeSpectrum.reachesZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reachStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reachAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reachNsmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.gcd_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.index_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reduce_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.anyLevel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.term_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.dvd_yukawaGCD_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.neutralPair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reducedPair_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reducedPair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.pairTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.pairK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.pairW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.protected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.weinberg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.mem_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.gcd_dvd_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.split_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPairCounts.card_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPairCounts.card_goodPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPairCounts.card_weinbergPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPairCounts.goodPairs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPairCounts.weinbergPairs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.residueFiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.higgsFiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.matterFiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.mem_liftBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.card_liftBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reduceCharge_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.map_reducedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.pair_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.refine_liftBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.refined_lifts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.moebius_divisor_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.moebius_card_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.liftBlock_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.indexRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.lift_card_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.refined_lifts_card_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.card_exactLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.ordinary_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.count_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.count_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.protected_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reachable_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.single_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.single_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.single_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.mem_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.danger_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.delay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.delay_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.no_uniform_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.mem_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.twelve_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.twelve_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.witness_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.exists_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.exists_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.flux_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.flux_projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.subgroup_mu_iff_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.mu_iff_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.flux_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.pair_lifts_W3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.modelA_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.modelA_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.modelA_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.modelA_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.modelA_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reflection_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.directBlock_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.refined_direct_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.card_exactDirectLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.direct_implies_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.count_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.direct_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.positive_directFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.lt_liftFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.strict_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.direct_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reachable_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.source_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.projected_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.projected_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.projected_weinberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.weinberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.zero_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.projected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.passes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.tableOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.tableTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.first_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.mu_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.first_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.extra_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.quoted_benchmarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.Parity.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.Parity.no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.Parity.two_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.Parity.up_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSelection.Parity.universal_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reaches_iff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.reaches_iff_n_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.anyLevel_iff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.protected_iff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperSymmetry.SU5.ChargeSpectrum.mu_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.no_extra_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.no_extra_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.split_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.disjoint_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.count_four_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.count_delayed_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.Small.agree_below_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.Report.top_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.Report.top_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.Report.direct_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDelay.Report.arbitrary_with_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.choosePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Safe.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.uniqueS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.uniqueY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.cut_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oddDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.fullOfRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.reachDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.doubleImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.centeredImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.lineImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.lineRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.indexTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.properImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.exampleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_kahler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.topExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.solveFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.topOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.topEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Public lemma dependency reports verified 179
+Replaying project declarations against their imports
+replaying SharpTop
+replaying Sharp
+replaying Lower
+replaying Upper
+replaying Interval
+replaying Shape
+replaying Holes
+replaying Growth
+replaying Exceptions
+replaying Small
+replaying Twelve
+replaying Bound
+replaying YukawaParity
+replaying Breaking
+replaying Benchmarks
+replaying RSelection
+replaying Strict
+replaying DirectTotal
+replaying WDirect
+replaying Flux
+replaying Existence
+replaying Delay
+replaying Totals
+replaying Lifts
+replaying PairCounts
+replaying Partition
+replaying Criterion
+replaying Reduction
+replaying Orders
+replaying ChargeIndex
+Verified 30 proof modules. Kernel replay succeeded.

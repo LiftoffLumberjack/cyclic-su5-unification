@@ -1,0 +1,30 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+a95331edc62b9d5a28f32b2f470616e0a0d0e0745e27365f8b2d948b63be5c89  SharpCutoff.lean
+def Cut.FirstHit : {n : ℕ} → ChargeSpectrum (ZMod n) → ℕ → Prop :=
+fun {n} X j => X.YukawaGeneratesDangerousAtLevel j ∧ ∀ i < j, ¬X.YukawaGeneratesDangerousAtLevel i
+def Cut.WithTop : {n : ℕ} → ChargeSpectrum (ZMod n) → Prop :=
+fun {n} X => X.IsComplete ∧ ¬X.IsPhenoConstrained ∧ X.AllowsTerm PotentialTerm.topYukawa
+@Cut.sharp_cutoff : ∀ {n : ℕ} [NeZero n],
+  10 ≤ n →
+    have M := n / 2 - 1 - if 5 ∣ n then 1 else 0;
+    (∀ (X : ChargeSpectrum (ZMod n)),
+        X.IsComplete → ((∃ j, X.YukawaGeneratesDangerousAtLevel j) ↔ X.YukawaGeneratesDangerousAtLevel M)) ∧
+      ∃ X, X.IsComplete ∧ ¬X.IsPhenoConstrained ∧ ∀ (k : ℕ), X.YukawaGeneratesDangerousAtLevel k ↔ M ≤ k
+@Cut.sharp_maximum : ∀ {n : ℕ} [NeZero n],
+  10 ≤ n →
+    have M := n / 2 - 1 - if 5 ∣ n then 1 else 0;
+    IsGreatest {j | ∃ X, X.IsComplete ∧ Cut.FirstHit X j} M ∧
+      IsGreatest {j | ∃ X, X.IsComplete ∧ ¬X.IsPhenoConstrained ∧ Cut.FirstHit X j} M
+@Cut.sharp_kahler : ∀ {n : ℕ} [NeZero n],
+  10 ≤ n →
+    IsGreatest
+      {j | ∃ X, X.IsComplete ∧ (¬X.AllowsTerm PotentialTerm.K1 ∧ ¬X.AllowsTerm PotentialTerm.K2) ∧ Cut.FirstHit X j}
+      (Cut.cut n)
+@Cut.sharp_top : ∀ {n : ℕ} [NeZero n],
+  10 ≤ n → ¬5 ∣ n → IsGreatest {j | ∃ X, Cut.WithTop X ∧ Cut.FirstHit X j} (n / 2 - 1)
+'Cut.sharp_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_kahler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sharp_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SharpCutoff
+Standalone kernel replay passed.
