@@ -1,0 +1,31 @@
+{
+  "Table_E2": {
+    "n1": ["N12", 5],
+    "n2": ["N17", 1],
+    "n3": ["N18", 1],
+    "n4": ["N29", 9],
+    "n5": ["N30", -27],
+    "n6": ["N36", -27],
+    "n7": ["N46", -11],
+    "n8": ["N55", -11],
+    "n9": ["N7", -19],
+    "nbar1": ["N35", 11],
+    "nbar2": ["N41", 11]
+  },
+  "global_fit_Dec_2026_Table_I": {
+    "solar_eV2": 0.0000742, "sin2_12": 0.3033,
+    "NO": {"abs_31_eV2": 0.002506, "sin2_13": 0.02212, "sin2_23": 0.546, "delta_over_pi": 1.08},
+    "IO": {"abs_31_eV2": 0.002440, "sin2_13": 0.02231, "sin2_23": 0.557, "delta_over_pi": 1.54},
+    "IO_3sigma_box": {"min_abs_31_eV2": 0.002379, "max_solar_eV2": 0.0000763, "max_sin2_12": 0.3208, "max_sin2_13": 0.02388}
+  },
+  "JUNO_207day": {"solar_eV2": 0.00007388, "NO_abs_31_eV2": 0.002509, "IO_abs_31_eV2": 0.002482},
+  "constants": {
+    "mp_GeV": 0.93827208943,
+    "mKplus_GeV": 0.493677,
+    "hbar_GeV_s": 6.582119569e-25,
+    "julian_year_seconds": 31557600,
+    "GF_GeV_minus2": 1.1663785e-5
+  },
+  "SK_p_Knu_90pct_years": 5.9e33,
+  "illustrations_only": {"lightest_eV": [0, 0.01], "singlet_mass_GeV": 1e14, "vev_ratio": [0.05, 0.1, 0.2, 0.3]}
+}

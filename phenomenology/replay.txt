@@ -1,0 +1,4 @@
+27 possible Dirac entries, 85 ordered Majorana entries, 48 symmetric entries.
+Four full-rank heavy and Dirac examples pass. Both orderings at rank two and three.
+Inverted rectangular envelope lower floor 16.78014 meV
+K+ invisible partial width < 3.53517e-66 GeV and amplitude norm < 2.69126e-32.
