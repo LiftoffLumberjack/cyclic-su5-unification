@@ -1,0 +1,5 @@
+Third-family fields 0 minimum 13 witness {'p12': 5, 'p10': 3, 'p2': 1, 'p7': 2, 'p4': 1, 'p8': 1}
+Third-family fields 1 minimum 10 witness {'p12': 5, 'p10': 2, 'p7': 2, 'p4': 1}
+Third-family fields 2 minimum 13 witness {'p12': 5, 'p10': 3, 'p7': 3, 'p4': 1, 'p8': 1}
+Third-family fields 3 minimum 12 witness {'p12': 5, 'p10': 2, 'p7': 3, 'p1': 1, 'p4': 1}
+All four class minima verified. Flavor contractions and coefficients remain separate.

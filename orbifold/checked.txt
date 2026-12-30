@@ -1,0 +1,13 @@
+VEV species, distinct Abelian vectors, neutral invariant blocks: 27 20 33
+Exact-degree sum counts 0..6: [1, 20, 204, 1406, 7314, 30511, 106400]
+Higgs structural rank and degree of least maximal minor: 5 5
+Triplet structural rank and degree of least maximal minor: 3 7
+Where the U(1) minimum is weaker than the printed degree: [('hb5', 'h6', 1, 3), ('hb6', 'h5', 1, 3), ('tb2', 't3', 1, 3), ('tb3', 't2', 1, 3)]
+Up-Higgs mass block degrees, cofactor lower bounds and normalized weights: [[1, 1], [1, 3], [3, 5]] [6, 4, 2] [4, 2, 0]
+Up-Yukawa Abelian minima for hb1,hb3,hb4: [[[2, 2, 3], [2, 2, 3], [3, 3, 0]], [[0, 0, 3], [0, 0, 3], [3, 3, 2]], [[4, 4, 1], [4, 4, 1], [1, 1, 4]]]
+Entrywise exponents bounding direct up Yukawas after mixing: [[2, 2, 1], [2, 2, 1], [1, 1, 4]]
+All unbroken triplet propagator entries between matter-allowed vertices vanish.
+Eq. 3.8 expansion paths checked: 32
+Fixed q1 q1 q2 l1 and one (+30,0,...,0) compensator. Abelian minimum: 13.
+Different flavor q1 q1 q3 l1 with the same compensator. Abelian minimum: 10.
+All checks passed. These are conditional charge, support and scaling tests.

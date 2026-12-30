@@ -1,0 +1,2 @@
+118460 distinct sums of up to six VEVs. No Abelian solution through degree 12.
+The displayed degree-13 witness hits the required eight-charge vector.
