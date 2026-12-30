@@ -1,0 +1,10 @@
+#print Cut.FirstHit
+#print Cut.WithTop
+#check @Cut.sharp_cutoff
+#check @Cut.sharp_maximum
+#check @Cut.sharp_kahler
+#check @Cut.sharp_top
+#print axioms Cut.sharp_cutoff
+#print axioms Cut.sharp_maximum
+#print axioms Cut.sharp_kahler
+#print axioms Cut.sharp_top
