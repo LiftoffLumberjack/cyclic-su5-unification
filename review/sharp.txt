@@ -1,0 +1,15 @@
+Direct bottom witnesses checked: 99991
+Direct top alternatives checked: 79992
+n 10 maximal finite first hit 3
+n 11 maximal finite first hit 4
+n 12 maximal finite first hit 5
+n 13 maximal finite first hit 5
+n 14 maximal finite first hit 6
+n 15 maximal finite first hit 5
+n 16 maximal finite first hit 7
+n 17 maximal finite first hit 7
+n 18 maximal finite first hit 8
+n 19 maximal finite first hit 8
+n 20 maximal finite first hit 8
+n 21 maximal finite first hit 9
+Finite checks passed.
