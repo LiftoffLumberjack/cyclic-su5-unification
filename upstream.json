@@ -1,0 +1,19 @@
+{
+  "Physlib/Meta/Linters/Pseudo.lean": "cb2b2d5de99cc59866bc2d5b300869d218e1ad9c53e8ce5a74a13b6ac4d58896",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/AllowsTerm.lean": "973cafc6c96f1a4558b3850a532c1a664246616f256a6ecaa67de71e7ddba3ca",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/Basic.lean": "caf47ef5eb08dfe8d61dc6b7f4896c0f2b11639716d4e745557812452bacca71",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/Completions.lean": "1bda5ff5c698787d000392a511ff92bc0e8ae77f82f893732e7ef5321a61238e",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/Map.lean": "514db5318c5dff5e210cf99c0dfb455e16517be9ddd1c360c1af7547378991c2",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/MinimallyAllowsTerm/Basic.lean": "ba48f57df07fd235b052735fc90c0f1f78878128b1e599f6e86c71d03c8f8766",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/MinimallyAllowsTerm/OfFinset.lean": "f9ec92a9d5a82397f13dc8cce91300451692ad4dd867f20248baf150918eea88",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/OfFieldLabel.lean": "a900391640273d76a9724556518afd4fa5991f2f54daff108b17b006be8a7bfc",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/OfPotentialTerm.lean": "d6b5f45062a8e2d79f2ddd55d4fe9cc0b769b240c1597f0e4185c134d987b75f",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/PhenoConstrained.lean": "b9ce31f1cb8e7df04f5457561399ec5d990c61630761a9be71689c3ef0ef6567",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/Yukawa.lean": "5f0fbaecf7ac16a99b9f1119af81150033b0fea3445d3092c8908e785722f812",
+  "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/ZMod.lean": "4bfd32a6fcb2bb8c78e0f81e4b9d66f4017c4f279818669fdafa598ee64ee5be",
+  "Physlib/Particles/SuperSymmetry/SU5/FieldLabels.lean": "b18b14b8b24cc2a827951701522c825e7bb68e87597fa9dc60d0401573890f36",
+  "Physlib/Particles/SuperSymmetry/SU5/Potential.lean": "3c21eeeebf345fe00302c29e97571e8a8f3ce0e95194b0983358b6d94a58cea7",
+  "lake-manifest.json": "3578a9709c7d4f4f2c45e39cc5cccc3040b6eef7e0e2474b8f2d048aab767f7c",
+  "lakefile.toml": "c2b690f2427a9fbebebb26256be504533f1767d3e3aa7b28a6e1d5704b6160f9",
+  "lean-toolchain": "70875ff3eb8701c03c46545826cc8467b73273c77b40ac8a4c9eaa6feaa7df44"
+}
