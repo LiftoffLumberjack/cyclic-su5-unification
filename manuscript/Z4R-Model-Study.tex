@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.02in,left=1.07in,right=1.07in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+\definecolor{deep}{RGB}{15,49,69}
+\definecolor{accent}{RGB}{5,96,90}
+\usepackage[colorlinks=true,allcolors=accent,pdfauthor={Payden Miller, project initiator},pdftitle={Testing a fourfold R symmetry in a heterotic orbifold}]{hyperref}
+\setlength\parindent{1.25em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{13pt plus 2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{deep}A fourfold R symmetry in a heterotic orbifold}
+\fancyhead[R]{\small\color{deep}Miller \enspace / \enspace Model study}
+\fancyfoot[C]{\small\thepage}
+\renewcommand\headrulewidth{.35pt}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Gn}{\Z/n\Z}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\Lset}{\mathcal{L}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\semih}{\hspace{.55em}}
+\newcommand{\hsec}[1]{\section{\texorpdfstring{\color{deep}#1}{#1}}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zr}{\mathbb{Z}_4^{R}}
+\newcommand{\study}{\href{https://arxiv.org/pdf/1012.4574v1}{Kappl et al.}}
+\newcommand{\sub}[1]{\par\medskip\noindent{\bfseries\color{accent}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\titlepagehead}[1]{\noindent{\LARGE\bfseries\color{deep}#1}\par\medskip}
+\newcommand{\boxnote}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{accent!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{deep}#1}}\par\endgroup}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}GRAND UNIFICATION \enspace / \enspace MODEL STUDY \hfill 30 DECEMBER 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{.75pt}}\par\bigskip
+\titlepagehead{Testing a fourfold R symmetry}
+\noindent{\large A field-level check of a heterotic orbifold with local unification}\par\medskip
+\noindent Payden Miller, independent researcher \hfill Research draft\par\smallskip
+\noindent{\small Project initiated by Payden Miller. Analysis, code and text by OpenAI Codex.}
+
+\sub{What changes when the full particle list is restored?}
+The effective $\zr$ symmetry in \study, \emph{String-derived MSSM vacua with residual R symmetries} (\arx{1012.4574}, version 1), permits both Yukawa sectors and a Majorana neutrino mass operator. The paper supplies enough charges to ask stronger questions about which terms can actually appear and at what order. We use the light fields, heavy multiplets and vacuum configuration in its Section 3, Appendix D and Table E.2.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\toprule
+Question & Outcome of this check\\
+\midrule
+Can an extra interaction induce proton decay? & For one specified source of symmetry breaking, the minimum numbers of field factors needed to cancel eight Abelian charges are 13, 10, 13 and 12 across four flavor classes.\\
+Which neutrinos couple? & Nine of eleven heavy singlets can couple directly to light lepton doublets in the unbroken theory. Both light mass orderings remain possible under the R charges and rank information alone.\\
+Is a large top coupling automatic? & The displayed mass matrix suppresses the light-Higgs overlap with the unsuppressed top vertex when all field values shrink at a common rate. This gives a concrete check on a proposed vacuum.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Conventions and limitations}
+The superpotential must have R charge two modulo four. Light matter carries charge one and the light Higgs pair carries zero. The vacuum expectation values (VEVs) in Eq. (3.2) involve 14 $\phi$ fields, five $x$ fields, four $\bar x$ fields and four $y$ fields. We transcribed the eight continuous Abelian charges of these 27 species, obtaining 20 distinct vectors. The 33 singlets or hidden-sector invariant products tested from Appendix D are R neutral. These checks do not establish a solution to the vacuum equations.
+
+\boxnote{\textbf{Scope.} These are conditional checks on a published higher-dimensional construction. The mathematics paper studies an ordinary cyclic test with unlimited compensators. Here the R rule, actual field list and nonnegative field powers are essential. The new calculations on pages 2--5 are outside the Lean proofs.}
+
+\newpage
+\titlepagehead{Which fields can induce proton decay?}
+\noindent A product of four matter superfields has R charge zero. Perturbatively it cannot enter a superpotential of charge two. A nonperturbative factor can change the selection rule. We analyze exactly one copy of the factor used in Eq. (3.8) of \study.
+
+\sub{A minimum for each flavor class}
+Use the printed charge order $(q_{\rm anom},q_X,q_1,\ldots,q_6)$. Requiring the example in Eq. (3.8) to be invariant fixes the compensating vector to $(30,0,\ldots,0)$ and its R charge to two. This normalization is inferred from that example. Every one of the 32 product choices in the expansion has the required sum. Its 13 VEV factors include two hidden-sector fields, six factors from the $\phi_{11},\phi_{12}$ pair, and five more singlets.
+
+Table E.2 has identical Abelian labels within families one and two for each representation used here. The change to family three adds the same vector
+\[
+ (-1,\ 7,\ -3,\ 7,\ -35,\ -15,\ 35,\ -5)
+\]
+to each matter label. Moreover $Q,\bar U,\bar E$ share the relevant charge assignment, as do $L,\bar D$. Thus the total vector of $QQQL$ or $\bar U\bar U\bar D\bar E$ depends only on the number $j$ of third-family fields. Three identical $Q$ fields or two identical $\bar U$ fields give zero under the antisymmetric gauge contractions, leaving $j=0,1,2,3$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$j$ & Example charge pattern & Minimum degree & A product meeting the charge test\\
+\midrule
+0 & $Q_1 Q_1 Q_2 L_1$ & 13 & $\phi_{12}^5\phi_{10}^3\phi_2\phi_7^2\phi_4\phi_8$\\
+1 & $Q_1 Q_1 Q_3 L_1$ & 10 & $\phi_{12}^5\phi_{10}^2\phi_7^2\phi_4$\\
+2 & $Q_1 Q_3 Q_3 L_1$ & 13 & $\phi_{12}^5\phi_{10}^3\phi_7^3\phi_4\phi_8$\\
+3 & $Q_1 Q_3 Q_3 L_3$ & 12 & $\phi_{12}^5\phi_{10}^2\phi_7^3\phi_1\phi_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{How minimality was checked}
+Let $V_s$ be the set of eight-charge sums of exactly $s$ VEV factors, starting with $V_0=\{0\}$. The sizes for $s=0,\ldots,6$ are $1,20,204,1406,7314,30511,106400$. For total degree $d\le12$ split a product into two parts of sizes $\lfloor d/2\rfloor$ and $\lceil d/2\rceil$. Searching these two sets for complementary vectors is exhaustive. An alternative integer encoding checks the degree-13 example with 118,460 distinct sums of at most six factors.
+
+\boxnote{\textbf{Interpretation.} The minima are exact for the eight Abelian equations with this compensator. The displayed witnesses also have the correct R charge. Further string selection rules and contractions may remove them. A lower degree for another flavor does not guarantee a nonzero decay amplitude.}
+
+\newpage
+\titlepagehead{The light Higgs and the top coupling}
+\noindent The benchmark discusses tree-level equality between the gauge and top Yukawa couplings in a higher-dimensional limit. A coupling to a particular Higgs field must be projected onto the light Higgs before it can be compared with that relation.
+
+\sub{A controlled scaling test}
+Write each nonzero VEV in cutoff units as a fixed nonzero constant times $\eps$. Assume analytic direct terms, bounded coefficients and a nonsingular kinetic normalization with bounded inverse as $\eps\to0$. Assume also that the leading linear $\phi_1$ and $\phi_4$ mass terms have coefficients bounded away from zero. These assumptions isolate one regime. The vacuum conditions may prevent this limit from being physically accessible.
+
+The six barred and six unbarred doublets have R charges $(0,2,0,0,2,2)$ and $(0,2,0,2,0,0)$. The mass matrix has structural rank five. In Eq. (3.3), rows $\bar h_{1,3,4}$ couple to columns $h_{2,4}$. The minimum degrees obtained independently from the eight continuous charge sums agree with the printed block. For the three candidate up Higgs fields the powers are
+\[
+ \begin{array}{c|cc|c|c}
+  & h_2 & h_4 & \text{cofactor minimum} & \text{normalized power}\\ \hline
+ \bar h_1&1&1&6&4\\
+ \bar h_3&1&3&4&2\\
+ \bar h_4&3&5&2&0
+ \end{array}
+\]
+The left null vector consists of signed two-row minors. The last minor has a unique leading term proportional to $-\phi_1\phi_4$. Dividing by a norm of order $\eps^2$ gives light-state overlaps $O(\eps^4),O(\eps^2),O(1)$.
+
+\sub{A test of an unsuppressed top Yukawa}
+For $Q_3\bar U_3$ the smallest allowed degrees with those same three Higgs labels are $0,2,4$. Including the overlaps bounds all three contributions by $O(\eps^4)$. The third coupling matters because Eq. (3.7) only displays the first two matrices. Applying the same test to all entries gives, in the published charge basis,
+\[
+ |(Y_u)_{ij}|=O(\eps^{p_{ij}}),\qquad
+ p=\begin{pmatrix}2&2&1\\2&2&1\\1&1&4\end{pmatrix},
+ \qquad \|Y_u\|_2=O(\eps).
+\]
+The spectral norm bound follows from the Frobenius norm and survives bounded field redefinitions. The individual $33$ bound depends on basis.
+
+\boxnote{\textbf{A falsifiable condition on the scaling limit.} If the gauge coupling approaches a nonzero constant, this direct contribution cannot approach it in the stated limit. A finite vacuum can escape the conclusion through nonuniform VEVs, different normalization or additional effective terms. The next input needed is the normalized light-Higgs direction at an explicit vacuum.}
+
+
+\newpage
+\titlepagehead{What neutrino data can decide}
+\noindent Table E.2 lists eleven odd singlets. Their R charges modulo four are nine ones and two threes. With light leptons of charge one and a neutral light Higgs, a direct Yukawa term needs a charge-one singlet. A Majorana pair needs two equal charges. In the unbroken R limit the permitted mass matrices therefore have the form
+\[
+ D=(D_9\quad 0_{3\times2}),\qquad M_R=\operatorname{diag}(M_9,M_2).
+\]
+There are 27 possible Dirac entries and 48 independent symmetric Majorana entries. Further rules can restrict these. Only the nine-field block enters the leading light mass matrix $m_\nu=-D M_R^{-1}D^T$.
+
+\sub{Why the reported ranks do not fix the ordering}
+The benchmark reports ranks three and eleven for $D$ and $M_R$. For any unitary $U$ and nonnegative diagonal light-mass matrix $m$, choose $M_R=M I_{11}$, $M>0$, and
+\[
+ D=i\sqrt M\,U^*\big[\,\sqrt{m}\quad bI_3\quad ibI_3\quad0_{3\times2}\,\big],
+ \qquad b>0 .
+\]
+Here $b$ has units of square root of mass. The two middle blocks cancel under transpose, while preserving row rank three. Thus $U^T m_\nu U=m$ even if the lightest mass vanishes. This establishes non-uniqueness using only the residual selection rule and ranks. The cancellation need not be natural, and the actual compactification need not realize these freely chosen matrices.
+
+\sub{Quantitative tests}
+Use the two local best fits in \href{https://arxiv.org/pdf/2612.18488}{Beccaria et al., Table I} (December 2026) and take the lightest mass to be zero for the following examples. The beta-decay mass is $m_\beta^2=\sum_i|U_{ei}|^2m_i^2$. With free Majorana phases, $m_{\beta\beta}=|\sum_i U_{ei}^2m_i|$ runs from $\max(0,2\max r_i-\sum_i r_i)$ to $\sum_i r_i$, where $r_i=|U_{ei}|^2m_i$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ordering & $\sum m_i$ (meV) & $m_\beta$ (meV) & $m_{\beta\beta}$ (meV)\\\midrule
+Normal & 58.67&8.80&1.45--3.66\\
+Inverted &99.54&49.07&18.78--48.52\\\bottomrule
+\end{tabular}
+\end{center}
+The ranges are conditional examples. With light Majorana exchange and the rectangular range of marginal three-standard-deviation inputs in the supplement, the inverted case obeys $m_{\beta\beta}\ge16.78$ meV for every lightest mass. A robust upper bound below this level would challenge that combination of assumptions. The rectangle has no joint confidence interpretation.
+
+\boxnote{\textbf{A scale constraint.} For a tree-level seesaw at a common scale, let $D_9=v_0\sin\beta\,Y_9$ with $v_0\simeq174$ GeV. The smallest singular value $M_{\min}$ of $M_9$ satisfies $M_{\min}/(\|Y_9\|_2^2\sin^2\beta)\le v_0^2/m_{\max}$ by the norm inequality. The two central fits imply ceilings near $6.1\times10^{14}$ GeV. High-scale use needs running and threshold corrections.}
+
+\newpage
+\titlepagehead{From selection rules to a lifetime}
+\noindent Proton decay can proceed through a direct term or through exchange of heavy color triplets. The two routes require different calculations. The minimum degrees on page 2 apply to the first route under the specific charge assumptions there.
+
+\sub{Triplet exchange}
+In Eq. (3.5) the triplet charges are $(0,2,2)$ and the antitriplet charges are $(2,0,0)$. The permitted mass matrix is block diagonal, $M_T=\operatorname{diag}(a,B)$, where $B$ is $2\times2$. Two matter fields at a vertex can couple only to a charge-zero triplet. Thus the eligible vertices select triplet 1 and antitriplets 2 or 3. The connecting entries of $M_T^{-1}$ vanish for any nonsingular masses preserving the symmetry. This recovers the perturbative protection identified by \study.
+
+At fixed nonzero masses a small symmetry-breaking row $b$ in the upper-right block gives connecting entries $-a^{-1}bB^{-1}$ at first order. The smallness of $a$ can matter. The printed leading powers give a determinant of generic order $\eps^7$, with one mass of order $\eps^5$ and two of order $\eps$ in cutoff units. This expansion requires the breaking to be small relative to the unperturbed masses. Integrating out a light triplet can introduce inverse powers absent from a direct analytic expansion.
+
+\sub{An experimental acceptance test}
+Use the published \href{https://arxiv.org/abs/1408.1195}{Super-Kamiokande} 90\% confidence limit on the partial lifetime for $p\to K^+\bar\nu$, $5.9\times10^{33}$ years. In the convention of \href{https://arxiv.org/pdf/1705.01338}{Aoki et al., Eq. (1)}, with negligible neutrino masses, a matched calculation must satisfy
+\begin{align*}
+ \Gamma &= \frac{m_p}{32\pi}\left(1-\frac{m_K^2}{m_p^2}\right)^2
+          \sum_\alpha |\mathcal A_\alpha|^2 <3.5352\times10^{-66}\ {\rm GeV},\\
+ \left(\sum_\alpha|\mathcal A_\alpha|^2\right)^{1/2} &< 2.6913\times10^{-32}.
+\end{align*}
+The amplitudes are dimensionless and include hadronic matrix elements. Contributions to the same final state must be added coherently. Distinct unobserved neutrino states contribute through the sum shown.
+
+For the single polynomial in Eq. (3.8), if all normalized factors have magnitudes or vector norms at most $\eps$, the triangle inequality gives $|C_5|\le32\eps^{13}|A e^{-aS}|/M_*$, with $A$ the overall coefficient and $M_*$ the cutoff. At $\eps=0.1$ the dimensionless prefactor is at most $3.2\times10^{-12}$. This is just one Wilson coefficient with units of inverse mass.
+
+\boxnote{\textbf{What remains undetermined.} A lifetime requires the breaking scale, coefficients, flavor rotations, heavy masses, superpartner dressing, running and hadronic matching. The measured limit constrains the resulting amplitude. The published charge list alone cannot supply that amplitude.}
+
+\newpage
+\titlepagehead{Reproduction and interpretation}
+\noindent The source package includes this note, the field transcription, executable checks, input snapshots and comparison logs. The calculations are designed to separate a failure of charge neutrality from an absence of information about a dynamical coefficient.
+
+\sub{Three checks for a reviewer}
+\begin{enumerate}
+\item Re-enter the configuration labels from Table E.2 of \study, pp. 22--23. Compare the resulting vectors with \code{charges.dat}. Verify both the degree-13 witness in Eq. (3.8) and the charge-equivalent witnesses on page 2. The two finite-search programs share the transcription.
+\item Confirm the orientation of the Higgs mass matrix in Eq. (3.3) and form its left null vector for a numerical vacuum. Include the $\bar h_4$ coupling and normalize kinetic terms. Whether a common small-VEV expansion describes that vacuum is a separate question.
+\item To constrain the neutrino sector further, supply relations among entries of $D_9$ and $M_9$ from the full compactification. For proton decay, compute both direct and exchange coefficients at the same scale before applying the experimental test.
+\end{enumerate}
+
+\sub{Derivation of the inverted-ordering envelope}
+Set $t=m_3$, $s=\Delta m^2_{21}$, $d=|\Delta m^2_{31}|$, $x=\sin^2\theta_{12}$ and $y=\sin^2\theta_{13}$. Then $m_2/m_1\le\sqrt{1+s/d}$. The triangle inequality with the first term singled out gives
+\[
+ m_{\beta\beta}\ge a\sqrt{d+t^2}-yt\ge\sqrt{d(a^2-y^2)},\qquad
+ a=(1-y)(1-x-x\sqrt{1+s/d}).
+\]
+The second inequality minimizes over $t\ge0$ for $a>y$. The bound weakens at smaller $d$ and larger $s,x,y$. Using $d=0.002379$ eV$^2$, $s=0.0000763$ eV$^2$, $x=0.3208$ and $y=0.02388$ gives the reported envelope. It is a three-neutrino consequence of the assumed input ranges, shared by many theories.
+
+\sub{Primary sources and data}
+{\small
+\noindent R. Kappl et al., \emph{String-derived MSSM vacua with residual R symmetries}, \arx{1012.4574}. Tables 3.1 and E.2, Eqs. (3.2)--(3.12), Appendix D. We use the printed charges, without rederiving the string selection rules.\par
+\noindent M. Beccaria et al., \emph{Global fit analysis of neutrino oscillations in the JUNO era}, \arx{2612.18488}, Table I. See also the \href{https://arxiv.org/abs/2609.37895}{JUNO measurement}. The two inputs overlap and are used separately.\par
+\noindent Super-Kamiokande Collaboration, \arx{1408.1195}. Y. Aoki et al., \arx{1705.01338}, Eq. (1). See the \href{https://pdg.lbl.gov/2026/listings/rpp2026-list-p.pdf}{PDG proton listing} and \href{https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf}{constants}. Further references, conventions and examples accompany the scripts.\par}
+\end{document}

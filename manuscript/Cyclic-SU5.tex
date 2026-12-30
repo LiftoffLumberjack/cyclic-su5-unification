@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.02in,left=1.07in,right=1.07in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+\definecolor{deep}{RGB}{15,49,69}
+\definecolor{accent}{RGB}{5,96,90}
+\usepackage[colorlinks=true,allcolors=accent,pdfauthor={Payden Miller, project initiator},pdftitle={Sharp insertion bounds and exact counts for cyclic SU(5) charge spectra}]{hyperref}
+\setlength\parindent{1.25em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{13pt plus 2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{deep}Cyclic SU(5) charge spectra}
+\fancyhead[R]{\small\color{deep}Miller \enspace / \enspace Preprint}
+\fancyfoot[C]{\small\thepage}
+\renewcommand\headrulewidth{.35pt}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Gn}{\Z/n\Z}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\Lset}{\mathcal{L}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\semih}{\hspace{.55em}}
+\newcommand{\hsec}[1]{\section{\texorpdfstring{\color{deep}#1}{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}COMBINATORICS \enspace / \enspace FORMAL VERIFICATION \hfill LEAN REVISION \enspace / \enspace 30 DECEMBER 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{.75pt}}
+\begin{center}
+{\LARGE\bfseries\color{deep} Sharp insertion bounds and exact counts\\[4pt] for cyclic SU(5) charge spectra\par}
+\vspace{12pt}
+{\large Payden Miller\par}
+{\itshape Independent researcher and project initiator\par}
+\smallskip
+{\small Preprint v1 \enspace $\cdot$ \enspace Research and writing by OpenAI Codex. See Section~\ref{sec:audit}}
+\end{center}
+\begin{abstract}
+We study finite cyclic charge assignments subject to the Yukawa insertion test in Physlib. A target is reached at depth $k$ if at most $k$ compensating insertions make it neutral. For cyclic order $n\ge10$ we prove that the largest finite first depth among the six designated superpotential targets is $\lfloor n/2\rfloor-1-\1_{5\mid n}$. The upper bound uses sumset growth and identities among the six charges. Singleton matter sets attain it. We also give divisor sums counting the spectra that avoid all six targets forever, with two refinements for the Weinberg operator. The four-insertion and unrestricted tests first differ at $n=12$, with exactly twelve exceptions among $2{,}352$ four-step survivors. Lean verifies the sharp maximum, the direct-top refinement for orders coprime to five, the counts, the first discrepancy and a separate subgroup stopping rule.
+\end{abstract}
+
+\hsec{Introduction}
+A coupling forbidden by a charge assignment may become neutral after extra fields are inserted. This motivates a finite question. How many insertions must be tested before the absence of a coupling is conclusive? If there are several unwanted couplings, their charges can obey relations that force an earlier hit than the worst case for a single residue.
+
+We take the precise list of fields, operators and allowed insertions from the cyclic \code{ZModCharges} construction in Physlib~\cite{physlib}. Its stated cutoff is four. Our comparison with unbounded depth asks a separate question. We treat each complete tuple of charges and charge sets as a labeled record. The count precedes anomaly constraints, flavor multiplicities and quotienting by charge redefinitions. We do not impose a direct top Yukawa, except when explicitly stated.
+
+The first main result is an exact worst-case cutoff for the six targets taken together (Theorem~\ref{thm:max}). The second gives three exact counts (Theorem~\ref{thm:count}). The third locates the first discrepancy with the four-step test and lists every exception (Theorem~\ref{thm:twelve}). The mathematical and physical roles of these statements differ. A charge selection rule can exclude a monomial. Permission alone does not establish that its coefficient is nonzero.
+
+\subsection{Related work}
+Krippendorf and Tooby-Smith~\cite{code} formalize a bounded SU(5) classification with a direct top requirement, separately tracking one step of regeneration. Krippendorf, Sch\"afer-Nameki and Wong~\cite{ft} analyze explicit continuous-charge models and singlet insertions. Residual symmetries and Hilbert bases have long been used to organize allowed terms~\cite{remnant,hilbert}. Our positive-sum problem is also related to the positive diameter of a finite abelian group~\cite{diameter}. The target set here depends on the generating charges themselves.
+
+The projection argument below uses elementary finite group theory. The projected counts are special cases of counting outside modular hyperplanes~\cite{arr}. The ordinary lifting factor has a necklace-polynomial expression~\cite{neck}. We state the results for the particular operator list and the two arbitrary nonempty matter sets. The literature comparison is a scoped search and does not establish priority.
+
+\hsec{Records and the reachability problem}\label{sec:setup}
+Let $G=\Gn$ for $n>0$. A complete record is a tuple $(d,u,F,T)$ with $d,u\in G$ and nonempty subsets $F,T\subseteq G$. The physical charges of the two Higgs fields are $d$ and $-u$, following the stored-label convention of~\cite{physlib}. The sets $F$ and $T$ contain the labels of the $\overline{\mathbf5}$ and $\mathbf{10}$ matter fields. Each occurrence of a set in a sum is an independent choice, with repetition allowed. All sums are in $G$. There are $n^2(2^n-1)^2$ complete records.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Role & Term & Charge set\\
+\midrule
+Yukawa sources & Top, bottom & $-u+T+T,\quad d+F+T$\\
+\addlinespace
+Superpotential exclusions & $\mu,\ \beta$ & $d-u,\quad -u+F$\\
+& $\Lambda,\ W_1$ & $F+F+T,\quad F+T+T+T$\\
+& $W_2,\ W_4$ & $d+T+T+T,\quad d-2u+F$\\
+\addlinespace
+Direct K\"ahler exclusions & $K_1,\ K_2$ & $-F+T+T,\quad d+u+T$\\
+Optional Weinberg term & $W_3$ & $-2u+F+F$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\Y$ be the union of the two source sets and let $\D$ be the union of the six superpotential exclusions. Write $S=\{0\}\cup\Y$, with $0S=\{0\}$ and $kS$ the $k$-fold sumset. An insertion contributes the negative of a source charge. Thus at most $k$ insertions can neutralize a target exactly when its charge lies in $kS$. The inclusion of zero in $S$ accounts for shorter sums.
+Define
+\[
+ D(X)=\min\{k\ge0:kS\cap\D\ne\varnothing\},\qquad \min\varnothing=\infty .
+\]
+For $X=(d,u,F,T)$ let $\Pset_k(n)$ be the set of complete records with $D(X)>k$ and neither K\"ahler term directly neutral. Put $\Pset_\infty(n)=\bigcap_{k\ge0}\Pset_k(n)$. No inserted K\"ahler terms are tested. The word \emph{protected} will mean membership in this last set.
+
+\begin{lem}[Stopping at a subgroup]\label{lem:sub}
+Let $m=\gcd(n,\Y)$, taking integer representatives, and $h=n/m$. The reachable residues are precisely the multiples of $m$ in $G$. All are reached by depth $h-1$.
+\end{lem}
+\begin{proof}
+Nonnegative sums form a subgroup since each generator has finite order. B\'ezout's identity identifies the subgroup as $mG$, of order $h$. The chain $0S\subseteq S\subseteq 2S\subseteq\cdots$ stabilizes as soon as two consecutive terms agree. Each strict inclusion adds at least one residue.
+\end{proof}
+
+For a single target the bound can be attained. The tuple $(-1,0,\{2\},\{0\})$ has $\Y=\{0,1\}$ with the understanding that equal residues coalesce. Here $\mu=-1$ first appears at depth $n-1$. Some other target can occur earlier.
+
+\hsec{Sharp cutoff for a first hit}
+\begin{thm}\label{thm:max}
+For every $n\ge10$ the largest finite value of $D(X)$ among complete records is
+\begin{equation}\label{eq:sharp}
+ M(n)=\lfloor n/2\rfloor-1-\1_{5\mid n}.
+\end{equation}
+The same maximum holds if both direct K\"ahler exclusions are imposed.
+\end{thm}
+
+\noindent Here $\1_{5\mid n}$ is one if $5$ divides $n$ and zero otherwise. This section uses Kneser's theorem. The Lean proof uses a direct growth argument described in Section~\ref{sec:audit}.
+
+\subsection{Identities and growth}
+Put $r=\lfloor n/2\rfloor$. In a complete record choose any $f\in F$ and $t\in T$. Use the abbreviations
+\[
+ A=2t-u,\quad B=d+f+t,\quad s=A+B,\quad x=d-u,\quad y=f-u .
+\]
+Both $A,B$ lie in $S$. Among the excluded charges are
+\begin{equation}\label{eq:six}
+ \underbrace{x}_{\mu},\quad \underbrace{y}_{\beta},\quad
+ \underbrace{x+y}_{W_4},\quad \underbrace{s-x}_{W_1},\quad
+ \underbrace{s-y}_{W_2},\quad \underbrace{B+y-x}_{\Lambda}.
+\end{equation}
+Also $5t=2A+B-x-y$, and the corresponding K\"ahler charges are $A-y$ and $B-y$. These identities hold even when $S$ includes sources involving other labels.
+
+If $D(X)>k\ge1$, the three missing residues $x,y,x+y$ are distinct. Indeed $x,y$ are nonzero, and $x=y$ would give $\Lambda=B\in S$. Consequently
+\begin{equation}\label{eq:three}
+ |kS|\le n-3.
+\end{equation}
+
+The direct K\"ahler tests are redundant once the six charges have survived one insertion. A direct $K_1$ gives $f=t_1+t_2$, so $f-u$ is a top source. A direct $K_2$ gives $d+u+t=0$, so $f-u=d+f+t$ is a bottom source for every $f$.
+
+Let $H=\{g:kS+g=kS\}$ be the stabilizer. In $G/H$ the image of $kS$ has trivial stabilizer, as does the image of every $jS$ with $1\le j\le k$. A period of an earlier sumset would persist after adding $(k-j)S$. Iterating Kneser's addition theorem~\cite{kneser} in the quotient gives
+\begin{equation}\label{eq:kneser}
+ |kS|\ \ge\ |H|\left(k\left(\frac{|S+H|}{|H|}-1\right)+1\right).
+\end{equation}
+If $S$ generates $G$, $|S|\ge3$ and $kS\ne G$, this is at least $2k+1$. For $H=0$ this follows from $|S|\ge3$. Otherwise $S$ meets at least two $H$-cosets, so the bound is at least $2(k+1)$.
+
+\subsection{Universal upper bound}
+Suppose $D(X)$ is finite and greater than $k=r-1$. The subgroup generated by $S$ cannot be proper by Lemma~\ref{lem:sub}, since a proper subgroup has at most $r$ elements. If $|S|\ge3$, then $2k+1=2r-1>n-3$, contradicting~\eqref{eq:three}. Hence $S=\{0,a\}$ with $a$ a generator. Scaling all labels by its inverse gives $S=\{0,1\}$.
+
+Use least nonnegative representatives for $x,y$ and write $s=A+B$ as an integer in $\{0,1,2\}$. Since $x,y,s-x,s-y$ all avoid $[0,r-1]$ modulo $n$, the distinct integers $x,y$ lie in $[r,n+s-r]$. It follows that
+\[
+ n\le2r+1\le x+y\le 2n+2s-2r-1\le n+4.
+\]
+Thus $W_4$ is reached by step four, which is at most $k$. This proves $D(X)\le r-1$ whenever finite.
+
+
+\subsection{The extra step saved at multiples of five}
+Now let $5\mid n$, $k=r-2\ge3$ and suppose $k<D(X)<\infty$. We consider three cases.
+
+\paragraph{A proper generated subgroup.}
+Its order must be at least $k+2=r$ by Lemma~\ref{lem:sub}. A proper divisor of $n\ge10$ can reach this size only for $n=2r$, with subgroup of order $r$. If $|S|\ge3$, then $|kS|\ge \min(r,3+k-1)=r$ by strict growth until stabilization. Thus $S$ has only one nonzero element, generating the even residues. Multiplying by a unit, take $S=\{0,2\}$. Indeed a unit modulo $r$ has an odd lift that is a unit modulo $2r$.
+
+The only missing even residue is $-2$. If $x$ is even, both $x$ and $s-x$ must equal $-2$, forcing $s=-4$, impossible for $s\in\{0,2,4\}$ and $n\ge10$. The same holds for $y$. Hence $x,y$ are odd and $x+y=-2$ in $G$. But then
+\[
+ 5t=2A+B+2\in\{2,4,6,8\},
+\]
+impossible on reduction modulo five.
+
+\paragraph{One nonzero source generating $G$.}
+Normalize $S=\{0,1\}$ again. Avoidance through $k$ puts $x,y$ in $[r-1,n+s-r+1]$. Distinctness gives the following bounds on their ordinary integer sum $z$:
+\begin{equation}\label{eq:z}
+ 2r-1\le z\le 2n+2s-2r+1 .
+\end{equation}
+If $z<n$, then $z=n-1$ or $n-2$. The congruence $2A+B-z\equiv0\pmod5$ leaves only $z=n-2$, with $n$ odd and $A=B=1$. The distinct representatives must be $r-1,r$. This makes $\Lambda=B+y-x$ equal to $0$ or $2$, a hit.
+
+If $z\ge n$, then $z-n\le6$. For $n\ge20$ this reaches $W_4$ by step $k$. For $n=15$ the only remaining possibility is $z-n=6$, forcing $s=2$ and $\{x,y\}=\{10,11\}$. Again $\Lambda$ is $0$ or $2$. For $n=10$ a missed $W_4$ requires $4\le z-n\le5$, hence $s=2$ by~\eqref{eq:z}. Then $2A+B=3$ is incongruent to $z$ modulo five.
+
+\paragraph{At least two nonzero sources generating $G$.}
+The stabilizer $H$ must be trivial. Otherwise~\eqref{eq:kneser} gives at least $2(k+1)=n-2$ residues for even $n$, or at least $3(k+1)>n-3$ residues for odd $n$. Either violates~\eqref{eq:three}. With $H=0$, four or more elements in $S$ would give at least $3k+1>n-3$ residues. Thus $|S|=3$.
+
+There are six unordered pair sums from $S$, allowing repetitions. If all are distinct, apply Kneser's theorem to $\lfloor k/2\rfloor$ copies of $2S$ and, for odd $k$, one copy of $S$. All partial sums have trivial stabilizer. We obtain
+\[
+ |kS|\ge 1+2k+\lfloor k/2\rfloor>n-3,
+\]
+where the smallest even and odd orders in this case are $10$ and $15$. Some two pair sums therefore agree. Distinct pairs giving a collision cannot share an element by cancellation. With just three labels, a collision gives either a three-term arithmetic progression or two elements whose difference has order two.
+
+\emph{Progressions.} The common difference generates $G$ since the progression contains zero and generates $G$. Scaling and reversing if necessary gives $S=\{0,1,2\}$ or $S=\{-1,0,1\}$. In the first case $kS=[0,2k]$. Missing residues are the last three for even $n$, or the last four for odd $n$. Since $s\le4$, the representatives of $s-x,s-y$ are at most seven or eight respectively. At most one of these values can be missing for even $n\ge10$, and none for odd $n\ge15$. Yet they are distinct and both missing. In the second case the missing interval is $[r-1,n-r+1]$. The sum of two of its elements differs from $n$ by at most three. This reaches $W_4$ in $[-k,k]$.
+
+\emph{Order-two differences.} Here $n=2r$. There are two possibilities, $S=\{0,r,g\}$ or $S=\{0,g,g+r\}$, where $g$ generates modulo $r$. Write $\pi$ for reduction modulo $r$ in units of $g$, so $\pi(g)=1$.
+
+In the first case $kS$ misses both lifts of $-1$ and one lift of $-2$ under $\pi$. Indeed at most $r-2$ copies of $g$ can be used, and a further copy of $r$ fits precisely when fewer than $r-2$ were used. As $r\ge5$, the only way for $x,y,x+y$ all to be missing has $\pi(x)=\pi(y)=-1$. Then $s-x$ and $s-y$ are distinct with common projection in $\{1,2,3\}$. Only $-1$ has two missing lifts.
+
+In the second case both lifts occur over each projection $1,\ldots,k$, by exchanging $g$ with $g+r$ in one summand. The missing residues consist of both lifts of $-1$ and the nonzero lift of zero. At least one of $x,y$ projects to $-1$. Its complement under subtraction from $s$ projects to $1$, $2$ or $3$ and is reached. This completes the upper bound.
+
+\subsection{Sharpness}
+Choose singleton matter sets and set $u=2t-1$, $d=u+x$, $f=u+y$, with
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & $x$ & $y$ & Choice of $t$\\
+\midrule
+$5\nmid n$ & $r$ & $r-1$ & $5t=3-2r$ in $G$\\
+$5\mid n$ & $n-r-1$ & $r-2$ & $t=1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases $A=1$, $B=0$, so $S=\{0,1\}$. The six charges in~\eqref{eq:six} have representatives $x,y,x+y,n+1-x,n+1-y,n+y-x$, all between $y$ and $n-1$. Both $1-y$ and $-y$ are nonzero. Thus the first hit is at $y$, establishing Theorem~\ref{thm:max}.\hfill$\square$
+
+\begin{cor}\label{cor:top}
+For $n\ge10$ with $5\nmid n$ the maximum is unchanged if the top Yukawa must be directly allowed.
+\end{cor}
+\begin{proof}
+For odd $n=2r+1$, set $5t=2$, $u=2t$, $x=r+1$, $y=r-1$, $d=u+x$, $f=u+y$. Then $A=0,B=1$ and the minimum in~\eqref{eq:six} is $r-1$. For even $n=2r$, take $5t=4$, $u=2t$, $f=u-3$, $d=2-f-t$. Here $A=0,B=2$ and $x=1,y=-3$. Only $W_4$ and $\Lambda$ are even among the six charges, both equal to $-2$, first reached at depth $r-1$. In both constructions $A-y$ and $B-y$ are nonzero.
+\end{proof}
+
+For any prescribed $D\ge1$ a simpler family works at $n=10(D+1)$:
+\[
+ (d,u,F,T)=(13,8,\{-7\},\{4\}).
+\]
+The sources are $0$ and $10$. The only target charges divisible by ten are the two copies of $-10$ from $\Lambda$ and $W_4$. The K\"ahler charges are $15$ and $25$. The least solution of $10j\equiv-10\pmod n$ is $j=D$. This last construction is formalized, including its direct top coupling.
+
+\hsec{Projection and exact enumeration}
+Write $m=\gcd(n,\Y)$ as in Lemma~\ref{lem:sub}. Modulo $m$, variation of either matter label in $d+f+t$ shows that $F,T$ each project to singletons, say $f,t$. In this quotient $u=2t$ and $d=-f-t$. Put $b=f-2t$ and $c=5t$. The projected charges are
+\[
+\begin{array}{c|rrrrrrrr|c}
+ &\mu&\beta&\Lambda&W_1&W_2&W_4&K_1&K_2&W_3\\ \hline
+ &-b-c&b&2b+c&b+c&-b&-c&-b&-b&2b
+\end{array}
+\]
+It follows that $X$ is protected exactly when
+\begin{equation}\label{eq:four}
+ b\ne0,\qquad c\ne0,\qquad b+c\ne0,\qquad 2b+c\ne0\pmod m .
+\end{equation}
+Indeed each projected superpotential zero is reachable, and $b\ne0$ already precludes direct K\"ahler zeros. A protected record admits $W_3$ at some finite order exactly when $2b=0$ in the quotient. Direct permission requires a zero in $-2u+F+F$ in the original group.
+
+Let $P(n)=|\Pset_\infty(n)|$, let $R(n)$ count its members with $W_3$ reachable at any depth including zero, and let $Q(n)$ count those admitting $W_3$ directly. For $g=\gcd(m,5)$ and $e=\gcd(m,2)$, put
+\[
+ B(m)=(m-g)(m-2)-m+ge,\qquad
+ C(m)=\begin{cases}m-2g&2\mid m,\\0&2\nmid m.\end{cases}
+\]
+Write $\mu_{\rm ar}$ for the arithmetic M\"obius function, distinguished from the Higgs term $\mu$. For $j\mid h$ use $k=h/j$ inside the sums
+\begin{align}
+ L(h)&=h^2\sum_{j\mid h}\mu_{\rm ar}(j)(2^k-1)^2,\label{eq:L}\\
+ J(h)&=\sum_{\substack{j\mid h\\ j\ {\rm odd}}}
+  \mu_{\rm ar}(j)\,j k^2(2^k-1)(2^k-3^{\lfloor k/2\rfloor}).\label{eq:J}
+\end{align}
+
+\begin{thm}[Three counts]\label{thm:count}
+For every positive $n$,
+\[
+ \big(P(n),R(n),Q(n)\big)=
+ \sum_{m\mid n}\big(B(m)L(n/m),\ C(m)L(n/m),\ C(m)J(n/m)\big).
+\]
+\end{thm}
+
+\begin{proof}
+\emph{Projected pairs.} For each of the $m-g$ choices of $t$ with $5t\ne0$, exclude $f=2t$, $f=-3t$ and all solutions of $2f=-t$. The three exclusions are disjoint since an overlap gives $5t=0$. In the full group $2f=-t$ has $m$ pairs. Of these, $ge$ have $5t=0$ because doubling is invertible on the subgroup killed by five and its full kernel has size $e$. This gives $B(m)$. When $2b=0$ is also required, necessarily $m$ is even and $b=m/2$. The label $5t$ must avoid $0$ and $m/2$, each with $g$ preimages since $g$ is odd and divides $m/2$. This gives $C(m)$.
+
+\emph{Exact lifting.} Fix a projected pair modulo $m$ and let $h=n/m$. To require the Yukawa gcd to be a multiple of $mj$, choose lifts of $f,t$ modulo $mj$ in $j^2$ ways. This fixes both Higgs labels modulo $mj$, giving $k^2$ lifts to $G$. Each matter set is a nonempty subset of a fiber of size $k$. The total at this stage is $h^2(2^k-1)^2$. If the actual gcd is $ms$, the record receives weight $\sum_{j\mid s}\mu_{\rm ar}(j)$ in~\eqref{eq:L}. This equals one for $s=1$ and zero otherwise. Every record has just one exact gcd and one projected pair there. This proves the first two counts.
+
+\emph{Direct permission.} Above a pair counted by $C(m)$, direct neutrality requires $b'=mj/2$ modulo $mj$: the other solution $b'=0$ cannot project to $m/2$. This is possible precisely for odd $j$, leaving $j$ choices for the lifted $t$ and fixing the lifted $f$. For fixed $u$ the possible five-bar labels in $G$ have form
+\[
+ u+mj/2+mj a,\qquad a\in\Z/k\Z .
+\]
+A neutral pair corresponds to $a+a'=-1$. The involution $a\mapsto-1-a$ has $\lfloor k/2\rfloor$ two-element orbits and at most one fixed point. To avoid a pair one must omit every fixed point since repetitions are allowed, and choose neither or just one label from each remaining orbit. Thus $2^k-3^{\lfloor k/2\rfloor}$ subsets contain a neutral pair. The $T$-set is unrestricted and nonempty. Including the $k^2$ Higgs lifts and inverting as before gives~\eqref{eq:J}.
+\end{proof}
+
+
+For the necklace polynomial $N_h(z)=h^{-1}\sum_{j\mid h}\mu_{\rm ar}(j)z^{h/j}$, expansion gives $L(h)=h^3(N_h(4)-2N_h(2)+N_h(1))$. The factor $J$ instead counts lifts containing a neutral pair.
+
+\begin{cor}\label{cor:exist}
+Protection is possible precisely for $n=4$ or $n\ge6$. Both $R(n)$ and $Q(n)$ are positive precisely for even $n$ other than $2$ and $10$. Moreover $R(n)>Q(n)$ exactly when $n$ has a proper divisor satisfying that same even-order condition.
+\end{cor}
+\begin{proof}
+The pair count $B(m)$ vanishes at $1,2,3,5$. These sizes are closed under divisors. At every remaining size the tuple $(-1,2,\{0\},\{1\})$ passes with zero sources. For the second statement $C(m)>0$ precisely at the indicated even sizes. Taking $m=n$ lifts each such pair directly, and no divisor of any excluded size has positive $C$.
+
+If $h=1$, direct and eventual permission coincide. For $h>1$, fix a pair counted by $C(m)$, take singleton lifts of $f,t$ in $\Gn$, and set $u=2t$, $d=m-f-t$. The source gcd is exactly $m$. As the lift of $f$ varies, $f-2t$ has $h$ possible values, none zero modulo $m$. At most one is killed by doubling in $G$. Thus some such lift is reachable but not direct. The disjoint decomposition by $m$ gives the claim.
+\end{proof}
+
+\hsec{The first discrepancy}
+\begin{thm}\label{thm:twelve}
+For $1\le n<12$, $\Pset_4(n)=\Pset_\infty(n)$. At $n=12$ the difference consists of twelve singleton records, all with first hit at five. Exactly four have a direct top Yukawa. The three protected counts at order twelve are
+\[
+ (P(12),R(12),Q(12))=(2340,1002,682).
+\]
+\end{thm}
+
+\begin{proof}
+For $n\le5$ use Lemma~\ref{lem:sub}. For $6\le n\le 11$, the finite argument below applies throughout. Theorem~\ref{thm:max} also gives the cases $10,11$.
+
+\emph{Singleton reduction.} For every $d,u,f,t\in G$ make the following test $C_n(d,u,f,t)$. Compute $A,B$ and the six residues in~\eqref{eq:six}. Reject if one of these equals $iA+jB$ for nonnegative $i,j$ with $i+j\le4$. This is a test of 15 sums. Every singleton subrecord of a four-step survivor must pass it, because enlarging a record only adds sources and targets. This necessary test uses no K\"ahler exclusions.
+
+Here are the finite checks used in the proof. The code in \code{Small.lean} and \code{Twelve.lean} discharges them by kernel reduction over residues.
+\begin{enumerate}
+\item For $1\le n\le11$, each passing singleton has $A=B=0$ except that either may be $4$ when $n=8$.
+\item At $n=12$ every passing singleton satisfies $A,B\in\{0,4,6,8\}$ or is a row of Table~\ref{tab:exception}.
+\item For each listed row and any candidate label $a\in\Z/12\Z$, the test $C_{12}(d,u,f,a)$ implies $a=t$. Also $C_{12}(d,u,a,t)$ together with $3B\ne 2a+t$ implies $a=f$. The added inequality is required in any four-step survivor, using the row's original bottom charge three times against the new $\Lambda$ charge.
+\end{enumerate}
+These assertions can be reproduced by four nested loops over residues for the first two checks and two loops over the 12 rows and 12 labels for the last. They suffice without traversing all pairs of matter subsets.
+
+\begin{table}[htbp]
+\centering
+\caption{The entire difference at $n=12$. Every row stands for $(d,u,\{f\},\{t\})$. Columns $A,B$ are source charges. The last column is the first depth for $W_3$, a separate target.}\label{tab:exception}
+\smallskip
+\begin{tabular}{@{}rrrr@{\qquad}rr@{\qquad}cc@{}}
+\toprule
+$d$&$u$&$f$&$t$&$A$&$B$&First exclusions at 5&$W_3$ depth\\
+\midrule
+1&6&9&4&2&2&$\Lambda,W_4$&3\\
+1&7&2&9&11&0&$\beta$&10\\
+1&8&5&4&0&10&$\Lambda,W_4$&3\\
+5&4&1&8&0&2&$\Lambda,W_4$&3\\
+5&6&9&8&10&10&$\Lambda,W_4$&3\\
+5&11&10&9&7&0&$\beta$&10\\
+7&1&2&3&5&0&$\beta$&10\\
+7&6&3&4&2&2&$\Lambda,W_4$&3\\
+7&8&11&4&0&10&$\Lambda,W_4$&3\\
+11&4&7&8&0&2&$\Lambda,W_4$&3\\
+11&5&10&3&1&0&$\beta$&10\\
+11&6&3&8&10&10&$\Lambda,W_4$&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Mixed labels.} A mixed top source can be expressed as
+\[
+ -u+t+v=(-u+2t)-(d+f+t)+(d+f+v).
+\]
+Below order twelve this puts every source in the trivial subgroup or, for $n=8$, in $\{0,4\}$. All reachable charges occur by step one. At twelve, any record containing a listed row equals that row by check 3. For every other survivor the mixed sources are even. If the singletons have only zero sources, the displayed identity gives only zero. Otherwise some $p\in\{4,6,8\}$ occurs. Its subgroup has order two or three. If all sources lie there, it fills by step two. If a source $q$ lies outside, the pair generates the order-six even subgroup. Representatives $ip+jq$ cover it with $0\le i<\operatorname{ord}(p)$ and $0\le j<6/\operatorname{ord}(p)$, so $i+j\le3$. Thus every other survivor is protected.
+
+Direct substitution checks both K\"ahler conditions and the first hits of the twelve rows. For instance $(1,8,5,4)$ has $S=\{0,10\}$, and $5\cdot 10=2\bmod 12$ reaches $\Lambda,W_4$ for the first time. Four rows have $A=0$. Evaluating Theorem~\ref{thm:count} gives the three counts. For $P(12)$ the nonzero contributions from $m=4,6,12$ are $4\cdot432+16\cdot32+100=2340$. Adding the twelve exceptions gives $|\Pset_4(12)|=2352$.
+\end{proof}
+
+\hsec{Verification and limitations}\label{sec:audit}
+The accompanying release contains plain Lean sources, executable numerical checks and logs. All statements about \code{ZModCharges} refer to Physlib at the revision in~\cite{physlib}. The project imports that implementation. In particular \code{Protected} requires completeness, the original direct exclusions and absence of the original dangerous-generation predicate at every natural depth. The formula proof partitions the finite set of records itself.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.55\linewidth}@{}}
+\toprule
+Claim & Evidence and boundary\\
+\midrule
+Reachability, quotient and subgroup cutoff & Lean modules \code{Orders}, \code{Reduction}, \code{Criterion} and \code{Bound}.\\[4pt]
+Exact maximum, Theorem~\ref{thm:max}, and Corollary~\ref{cor:top} & Lean modules \code{Sharp} and \code{SharpTop}. Separate finite checks through $21$ for the maximum and through $100{,}000$ for the witnesses.\\[4pt]
+Arbitrary delay with a direct top & Lean modules \code{Delay} and \code{Exceptions}.\\[4pt]
+Theorem~\ref{thm:count} and Corollary~\ref{cor:exist} & Lean modules \code{PairCounts}, \code{Lifts}, \code{Partition}, \code{Totals}, \code{WDirect}, \code{DirectTotal} and \code{Strict}.\\[4pt]
+Theorem~\ref{thm:twelve} & Lean modules \code{Small}, \code{Twelve}, \code{Exceptions} and the general counts. The operator names and $W_3$ depths in Table~\ref{tab:exception} are also checked numerically.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The complete archive includes related applications and contains 30 proof modules plus an audit file. Lean 4.37.1 compiled the modules with warnings treated as errors. Its kernel replay tool checked the declarations against their imports. All 179 listed lemma dependency reports use only propositional extensionality, classical choice and quotient soundness. This is a check within Lean's trust model. It does not verify the transcription of external physics or replace human review.
+
+Three implementations compare the finite cases. A C++ bit-mask traversal and a Python singleton-pruned search agree with a separately written search that grows one matter set at a time and computes distances by breadth-first search. All $2{,}728$ four-step survivors across $1\le n\le12$ agree. The third implementation also checks the three formulas through $21$. At $n=12$ the $W_3$ depths among protected records are zero for $682$, one for $284$, two for $36$, and infinite for $1{,}338$. The unprotected exceptions are excluded from these four counts.
+
+\paragraph{Physical scope.}
+Compensators are available for every Yukawa charge, in arbitrary nonnegative multiplicities. A continuous charge, a different singlet spectrum or a nonzero superpotential charge changes the problem. Flavor contractions and coefficients can remove terms that this test permits. The counts are statements about charge tuples and do not count physically inequivalent vacua.
+
+\paragraph{Contributions and disclosure.}
+Payden Miller initiated the project and directed its research goals. OpenAI Codex performed the literature search, mathematical derivations, formalization, numerical work and drafting. This preprint has not undergone independent peer review. The accompanying reviewer guide records how to reproduce and challenge the claims.
+
+\clearpage
+\noindent\textbf{Reproducibility note.}
+Use the release verifier to check the 30 Lean modules against the pinned project and compare the output with the dependency report. The separate finite checks use no Lean object files. The release includes the input conventions, source hashes, hand proof checklist and example logs. The rows in Table~\ref{tab:exception} are checked against a finite enumeration. The largest finite first depths found at $n=10,\dots,21$ are
+\[
+ 3,\ 4,\ 5,\ 5,\ 6,\ 5,\ 7,\ 7,\ 8,\ 8,\ 8,\ 9.
+\]
+These values test the formula on both sides of multiples of five. The proof works for every $n\ge10$ directly.
+
+\paragraph{Formal proof.}
+The declarations \code{Cut.sharp_cutoff} and \code{Cut.sharp_maximum} use Physlib's original depth predicate. The former proves the stopping rule and constructs a witness at each order. The latter takes the maximum over all finite first hits. The declaration \code{Cut.sharp_kahler} imposes precisely the two direct K\"ahler exclusions. The direct top refinement is \code{Cut.sharp_top}.
+
+The Lean proof replaces Kneser's theorem with two lemmas. If $S$ contains two distinct nonzero elements, then each step adds at least two residues while a reachable residue remains outside the enlarged set. In that case, survival through two or more steps forces at least four distinct missing residues. The second fact uses mixed matter labels. If only $x,y,x+y$ were missing, the charges $s-x,s-y$ would determine $s$, forcing a single ten label. The remaining identities would force a single five-bar label and a zero source among $A,B$. This contradicts the presence of two distinct nonzero sources.
+
+These two bounds reduce a possible violation with two nonzero sources to odd multiples of five with exactly three elements of $S$ and at most five elements of $2S$. A repeated pair sum forces an arithmetic progression. The interval argument rules this out. With a single nonzero source, the subgroup bound leaves only the full group and an index-two subgroup to check. The supplement gives a map from these steps to the formal declarations.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{physlib}
+J. Tooby-Smith and Physlib contributors.
+\href{https://github.com/leanprover-community/physlib/tree/b0285e50a1a074bc7e65040a1772118d915379a3/Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum}{\emph{Physlib, SU(5) charge spectra}}.
+Revision \texttt{b0285e50a1a074bc7e65040a1772118d915379a3}.
+See \code{OfPotentialTerm}, \code{Yukawa} and \code{ZMod}.
+\bibitem{code}
+S. Krippendorf and J. Tooby-Smith.
+\emph{Physics as Code: From Scans to Theorems with ITP APIs in SU(5) Model Building}.
+\arx{2603.28406}.
+\bibitem{ft}
+S. Krippendorf, S. Sch\"afer-Nameki and J.-M. Wong.
+\emph{Froggatt-Nielsen meets Mordell-Weil: A Phenomenological Survey of Global F-theory GUTs with U(1)s}.
+\arx{1507.05961}.
+\bibitem{remnant}
+B. Petersen, M. Ratz and R. Schieren.
+\emph{Patterns of remnant discrete symmetries}. \arx{0907.4049}.
+\bibitem{hilbert}
+R. Kappl, M. Ratz and C. Staudt.
+\emph{The Hilbert basis method for D-flat directions and the superpotential}.
+\href{https://doi.org/10.1007/JHEP10(2011)027}{JHEP 10 (2011) 027}.
+\bibitem{diameter}
+B. Klopsch and V. F. Lev.
+\emph{Generating abelian groups by addition only}. \arx{0911.2966}.
+\bibitem{arr}
+H. Kamiya, A. Takemura and H. Terao.
+\emph{Periodicity of hyperplane arrangements with integral coefficients modulo positive integers}.
+\arx{math/0703904}.
+\bibitem{neck}
+T. Hyde. \emph{Cyclotomic factors of necklace polynomials}. \arx{1811.08601}.
+\bibitem{kneser}
+M. DeVos. \emph{A short proof of Kneser's addition theorem for abelian groups}.
+\arx{1303.3539}.
+\end{thebibliography}
+\end{document}
